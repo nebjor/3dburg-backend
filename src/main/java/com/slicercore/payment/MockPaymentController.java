@@ -21,7 +21,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/payments/mock")
 @Tag(name = "Payments (mock)", description = "Stand-in for the payment provider while payments.provider=mock")
-@ConditionalOnProperty(name = "payments.provider", havingValue = PaymentProperties.MOCK, matchIfMissing = true)
+@ConditionalOnProperty(name = "payments.provider", havingValue = PaymentProperties.MOCK)
 public class MockPaymentController {
 
     private final PaymentService paymentService;

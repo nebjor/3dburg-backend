@@ -43,11 +43,13 @@ unit tests do not need it.
 
 ```bash
 docker compose up -d postgres
-./mvnw spring-boot:run
+PAYMENT_PROVIDER=mock ./mvnw spring-boot:run
 ```
 
 The service starts on port 8080 with the development defaults from `application.yml`, which
-match `docker-compose.yml`. Every credential can be overridden through the variables listed in
+match `docker-compose.yml`. The payment provider is the one setting without a default: without
+`PAYMENT_PROVIDER` the application refuses to start, because the mock provider lets anyone mark
+an order paid. Every credential can be overridden through the variables listed in
 `.env.example`. Postgres is the only backing service.
 
 For quotes with a real slicer use the Compose stack in the frontend repository, which installs
