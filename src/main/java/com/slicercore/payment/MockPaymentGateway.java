@@ -17,7 +17,7 @@ import java.util.UUID;
  * {@code POST /api/payments/mock/{sessionId}/complete}.
  */
 @Component
-@ConditionalOnProperty(name = "payments.provider", havingValue = PaymentProperties.MOCK, matchIfMissing = true)
+@ConditionalOnProperty(name = "payments.provider", havingValue = PaymentProperties.MOCK)
 public class MockPaymentGateway implements PaymentGateway {
 
     private final PaymentProperties properties;

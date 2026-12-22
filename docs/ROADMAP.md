@@ -233,7 +233,7 @@ the same `PaymentGateway` interface plays the provider's part so the shop flow i
 - ☑ The success page proves nothing by itself: it reads the order from the backend and waits
   for the confirmation to mark it `PAID` (`order-success.component.spec.ts`).
 - ☑ Confirmation is idempotent and refuses unknown sessions (`PaymentServiceTest`).
-- ☑ Mock provider (`payments.provider=mock`, the default): shop-internal page `/pay/mock`,
+- ☑ Mock provider (`payments.provider=mock`, to be set explicitly: there is no default): shop-internal page `/pay/mock`,
   confirmation via `POST /api/payments/mock/{session}/complete`, endpoint absent with a real
   provider. Verified in Chromium: order, mock payment, success page, `PAID` in the database.
 - ☑ `StripeCheckoutGateway` (`payments.provider=stripe`): Checkout Session with one line

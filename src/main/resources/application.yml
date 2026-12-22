@@ -238,8 +238,11 @@ account:
 
 # Hosted payment. "mock" simulates the redirect-and-confirm flow inside the shop; "stripe" uses
 # Stripe Checkout and needs both keys, otherwise the application refuses to start.
+# There is deliberately no default: with "mock" anyone can mark an order paid through
+# POST /api/payments/mock/{session}/complete, so a forgotten variable must stop the start
+# instead of silently opening that endpoint.
 payments:
-  provider: ${PAYMENT_PROVIDER:mock}
+  provider: ${PAYMENT_PROVIDER:}
   public-base-url: ${PUBLIC_BASE_URL:http://localhost:4200}
   stripe:
     secret-key: ${STRIPE_SECRET_KEY:}

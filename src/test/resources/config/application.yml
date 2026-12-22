@@ -1,0 +1,4 @@
+# Test-only overrides, loaded on top of src/main/resources/application.yml.
+# The application has no default payment provider (see application.yml), so tests name it.
+payments:
+  provider: mock
