@@ -1,0 +1,106 @@
+name: Security
+
+# The checks that look for what the build and the tests cannot see: flaws in the code's data
+# flow, secrets in the history and known vulnerabilities in new dependencies. They run for every
+# pull request and every push to main, and once a week on main, because advisories and CodeQL
+# queries change while the code does not.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1"
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+# Nothing by default; every job asks for exactly what it needs.
+permissions: {}
+
+jobs:
+  codeql:
+    name: CodeQL (Java)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      # Uploads the findings to the repository's code scanning alerts.
+      security-events: write
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # Manual build mode: CodeQL watches the real compiler run, so it sees the code exactly as
+      # CI builds it instead of guessing a build. Only the main sources are compiled; test code
+      # is full of deliberate fake credentials and would only add noise.
+      - name: Initialise CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java-kotlin
+          build-mode: manual
+
+      - name: Compile
+        run: ./mvnw -B --no-transfer-progress compile
+
+      - name: Analyse
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:java-kotlin
+
+  gitleaks:
+    name: Secret scan (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      # The whole history, all branches and tags: a secret that was committed and later removed
+      # is still public in a public repository.
+      - name: Check out the full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The MIT-licensed scanner itself, at a pinned version, instead of gitleaks-action: the
+      # action is under a commercial licence that is free for personal accounts only and would
+      # need a licence key the day this repository moves to an organisation. `gitleaks git`
+      # walks every commit of every ref; --redact keeps a finding's value out of the public log.
+      - name: Scan every commit
+        run: >
+          docker run --rm
+          --volume "$GITHUB_WORKSPACE:/repo:ro" --workdir /repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1
+          git --redact --no-banner --verbose .
+
+  dependency-review:
+    name: Dependency review
+    # Compares the dependencies of the pull request with those of its base, so it has nothing to
+    # do on a push or on the weekly run.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      # Fails the pull request when it adds or raises a dependency to a version with a known
+      # vulnerability of high or critical severity. Vulnerabilities in what main already uses
+      # are Dependabot's job (.github/dependabot.yml and the repository's Dependabot alerts).
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@v5.0.1
+        with:
+          fail-on-severity: high
