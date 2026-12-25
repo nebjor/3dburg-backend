@@ -1,3 +1,20 @@
+---
+id: 9
+title: "Setup fee once per order, cheaper for signed-in customers"
+status: partly-superseded
+date: 2026-10-22
+partly_supersedes: [4]
+partly_superseded_by: [11]
+tags: [order, quote, payment]
+enforced_by:
+  - SetupFeeMigrationTest
+  - OrderTotalsTest
+  - StripeCheckoutGatewayTest
+summary: >-
+  Why the setup fee is charged once per order instead of once per item, and how existing orders
+  were migrated
+---
+
 # ADR 0009 — Setup fee once per order, cheaper for signed-in customers
 
 **Status:** Accepted

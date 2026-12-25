@@ -1,3 +1,22 @@
+---
+id: 11
+title: "Accounts required to order"
+status: accepted
+date: 2026-10-24
+partly_supersedes: [5, 9]
+tags: [order, account]
+enforced_by:
+  - OrderControllerTest
+  - OrderServiceTest
+  - OrderSettingsBindingTest
+  - AccountControllerTest
+  - AccountServiceTest
+  - OrderLookupRateLimiterTest
+summary: >-
+  Why ordering needs an account, what happened to guest checkout, the public order lookup and the
+  guest fee, and how earlier guest orders reach a new account
+---
+
 # ADR 0011 — Accounts required to order
 
 **Status:** Accepted (owner decision 2026-10-24)

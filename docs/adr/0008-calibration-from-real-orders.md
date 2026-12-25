@@ -1,3 +1,21 @@
+---
+id: 8
+title: "Calibration from real orders"
+status: accepted
+date: 2026-10-21
+tags: [calibration, quote, slicer]
+enforced_by:
+  - QuoteSliceRecorderTest
+  - CalibrationQueueTest
+  - CalibrationRunnerTest
+  - CalibrationJobTest
+  - CalibrationReportServiceTest
+summary: >-
+  Why the pricing constants are checked against a dataset recorded from the slices the quote path
+  already performs, why the full matrix is sliced only when the owner queues a model and starts a
+  pass, and what the report computes
+---
+
 # ADR 0008 — Calibration from real orders
 
 **Status:** Accepted (owner decision 2026-10-21: the dataset is gathered passively, the full
