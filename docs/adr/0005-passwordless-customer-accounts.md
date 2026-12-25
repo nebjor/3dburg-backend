@@ -1,3 +1,24 @@
+---
+id: 5
+title: "Customer accounts with passwordless e-mail login"
+status: partly-superseded
+date: 2026-10-21
+partly_superseded_by: [11]
+tags: [account, notification]
+enforced_by:
+  - AccountServiceTest
+  - AccountControllerTest
+  - LoginLinkServiceTest
+  - LoginLinkRateLimiterTest
+  - PasswordLoginRateLimiterTest
+  - SessionCookiesTest
+  - AccountRetentionSweepTest
+  - OpenApiContractTest
+summary: >-
+  Why customer accounts log in by e-mail link instead of a password, how the cookie session and
+  the CSRF guard work, what is retained, and the optional password added on top (addendum)
+---
+
 # ADR 0005 — Customer accounts with passwordless e-mail login
 
 **Status:** Accepted

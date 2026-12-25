@@ -8,6 +8,9 @@ runs customer accounts and the admin API. The frontend is the sibling repository
 Scope and decisions live in `docs/ROADMAP.md`, `docs/architecture.md` and `docs/adr/`.
 Read the ADR before changing what it decided; write a new ADR (next number, same template)
 for a decision that changes pricing, data retention, storage, security or the API contract.
+An ADR starts with YAML front matter (status, relations, `enforced_by`; fields in
+`docs/README.md`, checked by `AdrMetadataTest`); after changing it, regenerate the index with
+`./mvnw -q test -Dtest=AdrMetadataTest -Dadr.index.write=true`.
 
 ## Commands
 

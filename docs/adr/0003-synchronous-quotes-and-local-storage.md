@@ -1,3 +1,23 @@
+---
+id: 3
+title: "Synchronous quotes and local file storage for shop v1"
+status: accepted
+date: 2026-10-18
+supersedes: [1]
+amends: [2]
+tags: [quote, slicer, order, storage]
+enforced_by:
+  - QuoteControllerTest
+  - QuoteRateLimiterTest
+  - QuoteCacheTest
+  - SlicerCapacityGateTest
+  - SlicerExecutionServiceTest
+  - LocalOrderFileStorageTest
+summary: >-
+  Why quotes are synchronous with in-process guards, order files live on a local volume, and the
+  broker was removed — with the measurements behind it
+---
+
 # ADR 0003 — Synchronous quotes and local file storage for shop v1
 
 **Status:** Accepted

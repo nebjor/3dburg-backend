@@ -1,3 +1,19 @@
+---
+id: 7
+title: "Material by factor: slice the reference filament, scale the others"
+status: accepted
+date: 2026-10-21
+partly_supersedes: [6]
+tags: [quote, slicer]
+enforced_by:
+  - QuotePricingServiceTest
+  - QuoteServiceTest
+  - QuoteCacheTest
+summary: >-
+  Why every quote slices the PLA profile and the other filaments scale it by measured time and
+  length factors, with the production measurement behind the factors
+---
+
 # ADR 0007 — Material by factor: slice the reference filament, scale the others
 
 **Status:** Accepted

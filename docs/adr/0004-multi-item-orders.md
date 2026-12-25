@@ -1,3 +1,20 @@
+---
+id: 4
+title: "Orders with several items, placed by model id"
+status: partly-superseded
+date: 2026-10-21
+partly_superseded_by: [9]
+tags: [order, payment, upload]
+enforced_by:
+  - OrderServiceTest
+  - OrderControllerTest
+  - OrderTotalsTest
+  - StripeCheckoutGatewayTest
+summary: >-
+  Why an order holds several items placed by model id, and what that changes for pricing, payment
+  and erasure
+---
+
 # ADR 0004 — Orders with several items, placed by model id
 
 **Status:** Accepted

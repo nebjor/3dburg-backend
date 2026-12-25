@@ -1,3 +1,19 @@
+---
+id: 10
+title: "Server-side cart for signed-in customers"
+status: accepted
+date: 2026-10-22
+tags: [cart, account, order]
+enforced_by:
+  - AccountCartServiceTest
+  - AccountCartControllerTest
+  - AccountCartPersistenceTest
+  - ArchitectureTest
+summary: >-
+  Why a signed-in customer's cart is stored on the server as a whole-cart replace with copied
+  model files, how another device gets a file back, and how long it is kept
+---
+
 # ADR 0010 — Server-side cart for signed-in customers
 
 **Status:** Accepted (owner request 2026-10-22)

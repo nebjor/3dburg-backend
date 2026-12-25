@@ -1,3 +1,18 @@
+---
+id: 6
+title: "Slice one copy, derive every quantity by arithmetic"
+status: partly-superseded
+date: 2026-10-21
+partly_superseded_by: [7]
+tags: [quote, slicer]
+enforced_by:
+  - QuotePricingServiceTest
+  - QuoteServiceTest
+summary: >-
+  Why one copy is sliced and every quantity derived by arithmetic, with the production measurement
+  behind the per-plate overhead and the plate packing
+---
+
 # ADR 0006 — Slice one copy, derive every quantity by arithmetic
 
 **Status:** Accepted; the filament dimension of decision 1 is replaced by

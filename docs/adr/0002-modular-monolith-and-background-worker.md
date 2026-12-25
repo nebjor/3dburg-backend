@@ -1,3 +1,16 @@
+---
+id: 2
+title: "Modular monolith with a background worker"
+status: amended
+date: 2026-10-14
+amended_by: [3]
+tags: [architecture, slicer]
+enforced_by:
+  - ArchitectureTest
+summary: >-
+  Why one modular monolith instead of microservices; the background worker is deferred by ADR 0003
+---
+
 # ADR 0002 — Modular monolith with a background worker
 
 **Status:** Accepted

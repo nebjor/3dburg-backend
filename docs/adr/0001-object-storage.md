@@ -1,3 +1,16 @@
+---
+id: 1
+title: "S3-Compatible Object Storage"
+status: superseded
+date: 2026-10-14
+superseded_by: [3]
+tags: [storage]
+enforced_by: []
+summary: >-
+  The original S3-compatible storage decision and the Phase 0 findings; superseded for v1 by ADR
+  0003
+---
+
 # ADR 0001 — S3-Compatible Object Storage
 
 **Status:** Superseded for v1 by [ADR 0003](0003-synchronous-quotes-and-local-storage.md)
